@@ -34,13 +34,13 @@ $(IMG): $(BOOT_BIN) $(STAGE2_BIN)
 		print('Created $(IMG) (1,474,560 bytes / 1.44MB)')"
 
 run-qemu: $(IMG)
-	$(QEMU) -cpu athlon -fda $(IMG) -boot a -nographic -serial mon:stdio
+	$(QEMU) -cpu athlon -fda $(IMG) -boot a -serial stdio
 
 run-qemu-k6: $(IMG)
-	$(QEMU) -cpu qemu32,+mmx,+3dnow,-3dnowext -fda $(IMG) -boot a -nographic -serial mon:stdio
+	$(QEMU) -cpu qemu32,+mmx,+3dnow,-3dnowext -fda $(IMG) -boot a -serial stdio
 
 run-qemu-no3dnow: $(IMG)
-	$(QEMU) -cpu qemu32,-3dnow,-3dnowext -fda $(IMG) -boot a -nographic -serial mon:stdio
+	$(QEMU) -cpu qemu32,-3dnow,-3dnowext -fda $(IMG) -boot a -serial stdio
 
 clean:
 	rm -f $(BOOT_BIN) $(STAGE2_BIN) $(IMG)
